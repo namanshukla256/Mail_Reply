@@ -1,0 +1,138 @@
+thresholds:
+  auto_reply: 0.75
+  review: 0.40
+
+safety:
+  blocked_sender_patterns:
+    - "noreply@"
+    - "no-reply@"
+    - "donotreply@"
+    - "mailer-daemon@"
+    - "postmaster@"
+  blocked_subject_patterns:
+    - "out of office"
+    - "automatic reply"
+    - "auto-reply"
+  blocked_header_exists:
+    - "list-id"
+    - "list-unsubscribe"
+  blocked_header_values:
+    auto-submitted:
+      - "auto-generated"
+      - "auto-replied"
+    precedence:
+      - "bulk"
+      - "list"
+      - "junk"
+  # Keep this empty in source control and set MAIL_ALLOWLIST_DOMAINS in .env for the live run.
+  allowlist_domains: []
+
+templates:
+  fallback:
+    subject: "Re: {subject}"
+    body: |
+      Hi {sender_name},
+
+      Thank you for your email. We have received your message and will respond shortly.
+
+      Regards,
+      Demo Support Team
+
+categories:
+  - id: acknowledgement
+    keywords:
+      - "thank you"
+      - "thanks"
+      - "received"
+      - "acknowledge"
+      - "confirmed"
+      - "noted"
+      - "got it"
+      - "appreciate"
+    template:
+      subject: "Re: {subject}"
+      body: |
+        Hi {sender_name},
+
+        Thank you for your confirmation. We have received your message and noted the update.
+
+        Regards,
+        Demo Support Team
+
+  - id: scheduling
+    keywords:
+      - "schedule"
+      - "meeting"
+      - "availability"
+      - "reschedule"
+      - "calendar"
+      - "time slot"
+      - "call"
+      - "zoom"
+      - "google meet"
+      - "book"
+      - "slot"
+      - "available"
+      - "tomorrow"
+      - "next week"
+    template:
+      subject: "Re: {subject}"
+      body: |
+        Hi {sender_name},
+
+        Thanks for reaching out about scheduling. We have received your request and will share available time slots soon.
+
+        Regards,
+        Demo Support Team
+
+  - id: document_request
+    keywords:
+      - "share"
+      - "document"
+      - "invoice"
+      - "quotation"
+      - "proposal"
+      - "details"
+      - "quote"
+      - "pricing"
+      - "brochure"
+      - "deck"
+      - "attachment"
+      - "contract"
+      - "agreement"
+      - "resume"
+      - "cv"
+    template:
+      subject: "Re: {subject}"
+      body: |
+        Hi {sender_name},
+
+        We have received your document request and will share the required details shortly.
+
+        Regards,
+        Demo Support Team
+
+  - id: status_update
+    keywords:
+      - "status"
+      - "update"
+      - "progress"
+      - "eta"
+      - "timeline"
+      - "deadline"
+      - "follow up"
+      - "follow-up"
+      - "where are we"
+      - "latest"
+      - "completion"
+      - "deliverable"
+      - "expected"
+    template:
+      subject: "Re: {subject}"
+      body: |
+        Hi {sender_name},
+
+        Thank you for the status update request. We have logged your query and will respond with an update soon.
+
+        Regards,
+        Demo Support Team

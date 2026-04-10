@@ -1,0 +1,2 @@
+- A Mail replying system that auto-replies, if there is any standard mail to be replied.
+- It stores them as per a standard data in one system,

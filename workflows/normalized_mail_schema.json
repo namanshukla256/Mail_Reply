@@ -1,0 +1,33 @@
+{
+  "tableName": "mail_events",
+  "description": "Normalized records for inbound email classification and reply actions",
+  "columns": [
+    { "name": "message_id", "type": "string", "required": true, "unique": true },
+    { "name": "thread_id", "type": "string", "required": false },
+    { "name": "fingerprint", "type": "string", "required": true },
+    { "name": "sender_email", "type": "string", "required": true },
+    { "name": "sender_name", "type": "string", "required": false },
+    { "name": "subject", "type": "string", "required": true },
+    { "name": "body_excerpt", "type": "string", "required": false },
+    { "name": "received_at", "type": "datetime", "required": true },
+    { "name": "category", "type": "string", "required": true },
+    { "name": "confidence", "type": "number", "required": true },
+    { "name": "decision", "type": "string", "required": true },
+    { "name": "reasons", "type": "json", "required": false },
+    { "name": "reply_subject", "type": "string", "required": false },
+    { "name": "reply_body", "type": "string", "required": false },
+    { "name": "reply_message_id", "type": "string", "required": false },
+    { "name": "status", "type": "string", "required": true },
+    { "name": "send_attempts", "type": "number", "required": false },
+    { "name": "error_code", "type": "string", "required": false },
+    { "name": "error_message", "type": "string", "required": false },
+    { "name": "classified_at", "type": "datetime", "required": true },
+    { "name": "sent_at", "type": "datetime", "required": false },
+    { "name": "workflow_execution_id", "type": "string", "required": false },
+    { "name": "llm_provider", "type": "string", "required": false },
+    { "name": "llm_model", "type": "string", "required": false },
+    { "name": "llm_status", "type": "string", "required": false },
+    { "name": "llm_latency_ms", "type": "number", "required": false },
+    { "name": "prompt_version", "type": "string", "required": false }
+  ]
+}
